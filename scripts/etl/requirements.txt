@@ -1,0 +1,5 @@
+pandas>=2.2
+pyarrow>=17
+pandera>=0.20
+requests>=2.32
+duckdb>=1.0

@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "name": "critter-census",
+  "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+  "sources": {
+    "natural-earth": {
+      "type": "geojson",
+      "data": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
+    }
+  },
+  "layers": [
+    {
+      "id": "background-water",
+      "type": "background",
+      "paint": { "background-color": "#9FD8D0" }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "natural-earth",
+      "paint": {
+        "fill-color": "#FBF5E6",
+        "fill-outline-color": "rgba(31, 42, 68, 0.25)"
+      }
+    }
+  ]
+}

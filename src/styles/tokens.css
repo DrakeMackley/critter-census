@@ -1,0 +1,40 @@
+/* Locked palette from spec §4.4 */
+:root {
+  --land: #FBF5E6;
+  --water: #9FD8D0;
+  --coral: #FF6B6B;
+  --mustard: #F4C430;
+  --leaf: #5BBA6F;
+  --ink: #1F2A44;
+
+  --status-cr: #D7263D;
+  --status-en: #F46036;
+  --status-vu: #F4C430;
+  --status-nt: #8AB87A;
+  --status-lc: #5BBA6F;
+  --status-dd: #6B7280;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 240ms;
+  --dur-entrance: 480ms;
+
+  --font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fredoka', var(--font-ui);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--land);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

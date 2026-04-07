@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Enforce JS bundle budget (< 250 KB gzipped)
+        run: |
+          total=$(find build -name '*.js' -exec gzip -c {} \; | wc -c)
+          echo "gzipped JS bytes: $total"
+          test "$total" -lt 256000
+
+  etl-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/etl/requirements.txt
+      - run: python scripts/etl/lint_kid_facts.py
